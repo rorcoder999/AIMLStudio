@@ -1,0 +1,57 @@
+# AI/ML Training Studio - dependencies
+#
+#   pip install -r requirements.txt
+#
+# Everything below the "optional" line degrades gracefully: the studio starts
+# without it and disables only the features that need it, telling you which
+# package to install.
+
+# ---------------------------------------------------------------- required
+customtkinter>=5.2.0          # GUI toolkit
+pandas>=2.0.0                 # dataframes
+numpy>=1.24.0                 # arrays
+scikit-learn>=1.3.0           # models, pipelines, metrics
+scipy>=1.10.0                 # statistics used by Q-Q plots and A/B tests
+matplotlib>=3.7.0             # all charts
+joblib>=1.3.0                 # model serialization
+SQLAlchemy>=2.0.0             # experiment history and model registry
+Pillow>=10.0.0                # image loading and augmentation
+psutil>=5.9.0                 # memory profiling during training
+
+# ---------------------------------------------------------------- optional
+# Gradient boosting
+xgboost>=2.0.0                # XGBoost models
+lightgbm>=4.0.0               # LightGBM models
+catboost>=1.2                 # CatBoost models, native categorical support
+
+# Deep learning
+# TensorFlow has no wheels for Python 3.14 yet. Without it the Deep Learning
+# tab falls back to scikit-learn's MLP for dense networks, and the CNN / LSTM /
+# GRU / autoencoder architectures are shown but disabled.
+tensorflow>=2.13.0 ; python_version < "3.13"
+
+# Data handling
+openpyxl>=3.1.0               # .xlsx / .xls files
+pyarrow>=12.0.0               # .parquet files
+
+# Satellite / multi-band rasters (GeoTIFF)
+# Without rasterio, multi-band and float32 GeoTIFFs cannot be read at all -
+# Pillow keeps only the first band, and refuses compressed float rasters outright.
+rasterio>=1.3.0               # GeoTIFF with CRS, nodata and windowed reads
+tifffile>=2023.7.10           # plain multi-page TIFF fallback (no georeferencing)
+imbalanced-learn>=0.11.0      # SMOTE, ADASYN, resampling
+scikit-image>=0.21.0          # HOG descriptors, advanced image preprocessing
+opencv-python>=4.8.0          # SIFT / ORB keypoints
+
+# Modelling extras
+scikit-optimize>=0.9.0        # Bayesian hyperparameter optimisation
+shap>=0.43.0                  # SHAP explanations
+umap-learn>=0.5.4             # UMAP dimensionality reduction
+
+# Reporting
+reportlab>=4.0.0              # PDF reports
+seaborn>=0.12.0               # extra plot styling
+
+# Export
+skl2onnx>=1.15.0              # ONNX model export
+onnxruntime>=1.15.0           # verifying exported ONNX models

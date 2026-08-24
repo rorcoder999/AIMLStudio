@@ -1,0 +1,17 @@
+{
+  "theme": "dark",
+  "color_theme": "dark-blue",
+  "random_seed": 42,
+  "preview_rows": 100,
+  "default_test_size": 0.2,
+  "default_cv_folds": 5,
+  "default_scaler": "standard",
+  "default_numeric_imputer": "median",
+  "default_categorical_imputer": "most_frequent",
+  "default_encoder": "onehot",
+  "auto_profile_on_load": true,
+  "shap_time_budget": 5.0,
+  "n_jobs": -1,
+  "use_gpu": false,
+  "recent_projects": []
+}
