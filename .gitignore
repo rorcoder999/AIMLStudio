@@ -41,3 +41,10 @@ landrop.config.json
 # os
 .DS_Store
 Thumbs.db
+
+# runtime workspace: settings, database, trained models, projects, reports
+# (README: "created at runtime") -- not source, and studio.db holds local experiment data
+workspace/
+
+# Local assistant working files
+.claude/
